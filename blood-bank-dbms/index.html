@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LifeDrop — Blood Bank Management System</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+<div id="loginScreen" class="login-screen">
+
+  <!-- LOGIN CARD -->
+  <div id="loginCard" class="login-card">
+    <div class="brand">
+      <div class="logo">🩸</div>
+      <h1>LifeDrop</h1>
+      <p class="tagline">Blood Bank Management System</p>
+    </div>
+
+    <form id="loginForm" class="login-form">
+      <label>Role</label>
+      <select id="loginRole" required>
+        <option value="">Select your role</option>
+        <option value="admin">Admin</option>
+        <option value="staff">Blood Bank Staff</option>
+        <option value="doctor">Doctor / Hospital Staff</option>
+        <option value="donor">Donor</option>
+      </select>
+
+      <label>Username</label>
+      <input id="loginUser" type="text" placeholder="Enter username" required />
+
+      <label>Password</label>
+      <input id="loginPass" type="password" placeholder="Enter password" required />
+
+      <button type="submit" class="btn-primary">Sign In</button>
+      <p id="loginError" class="error-msg"></p>
+
+      <p class="switch-link">
+        New donor? <a href="#" onclick="showRegister()">Register here</a>
+      </p>
+
+      <div class="demo-creds">
+        <strong>Demo accounts</strong>
+        <small>admin / admin123</small>
+        <small>staff / staff123</small>
+        <small>doctor / doctor123</small>
+        <small>donor / donor123</small>
+      </div>
+    </form>
+  </div>
+
+  <!-- REGISTRATION CARD -->
+  <div id="registerCard" class="login-card hidden" style="max-width:540px;">
+    <div class="brand">
+      <div class="logo">🩸</div>
+      <h1>Register as Donor</h1>
+      <p class="tagline">Join LifeDrop and save lives</p>
+    </div>
+
+    <form id="registerForm" class="login-form">
+      <div class="form-grid">
+        <div class="form-group"><label>Full Name *</label><input name="name" required /></div>
+        <div class="form-group"><label>Age *</label><input name="age" type="number" min="18" max="65" required /></div>
+        <div class="form-group"><label>Gender *</label>
+          <select name="gender" required>
+            <option value="">Select</option>
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Blood Group *</label>
+          <select name="blood_group" required>
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Phone *</label><input name="phone" required /></div>
+        <div class="form-group"><label>Email</label><input name="email" type="email" /></div>
+        <div class="form-group"><label>City *</label><input name="city" required /></div>
+        <div class="form-group"><label>Medical History</label><input name="medical_history" placeholder="e.g. None, diabetes" /></div>
+        <div class="form-group"><label>Choose Username *</label><input name="username" required minlength="4" /></div>
+        <div class="form-group"><label>Choose Password *</label><input name="password" type="password" required minlength="6" /></div>
+      </div>
+
+      <button type="submit" class="btn-primary">Create Donor Account</button>
+      <p id="registerError" class="error-msg"></p>
+
+      <p class="switch-link">
+        Already have an account? <a href="#" onclick="showLogin()">Sign in</a>
+      </p>
+    </form>
+  </div>
+
+</div>
+
+<!-- ================= MAIN APP ================= -->
+<div id="appScreen" class="app-screen hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="logo-sm">🩸</span>
+      <span>LifeDrop</span>
+    </div>
+
+    <nav class="nav-menu" id="navMenu">
+      <a data-page="dashboard" class="nav-item active">📊 Dashboard</a>
+      <a data-page="donors" class="nav-item">👥 Donors</a>
+      <a data-page="inventory" class="nav-item">🧪 Blood Inventory</a>
+      <a data-page="donations" class="nav-item">💉 Donations</a>
+      <a data-page="requests" class="nav-item">📋 Requests</a>
+      <a data-page="hospitals" class="nav-item">🏥 Hospitals</a>
+      <a data-page="search" class="nav-item">🔍 Search</a>
+      <a data-page="reports" class="nav-item">📈 Reports</a>
+      <a data-page="notifications" class="nav-item">🔔 Notifications</a>
+      <a data-page="emergency" class="nav-item">🚨 Emergency</a>
+      <a data-page="compatibility" class="nav-item">🧬 Compatibility</a>
+      <a data-page="account" class="nav-item">⚙️ Account</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div>
+          <div class="user-name" id="userName">Admin</div>
+          <div class="user-role" id="userRole">Administrator</div>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn-logout">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <header class="topbar">
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="topbar-right">
+        <span id="dateNow"></span>
+        <span class="badge-role" id="badgeRole">Admin</span>
+      </div>
+    </header>
+
+    <section class="page-area" id="pageArea">
+      <!-- pages injected here -->
+    </section>
+  </main>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
